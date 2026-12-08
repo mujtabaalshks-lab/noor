@@ -1686,7 +1686,7 @@ for(let n=1;n<=5;n++){const b=100-(n-1)*20,a=b-20;ms.insertAdjacentHTML('beforee
 $('#stns').innerHTML=[1,2,3,4,5].map(n=>{const st=ST[n];return `<button class="stn" data-n="${n}" style="--ac:var(${st.c})"><span class="badge"></span><span class="si"><svg viewBox="0 0 64 64"><use href="#ic-${st.ic}"/></svg></span><b>المحطة ${AR(n)}</b><strong>${st.name}</strong><em>${st.sub}</em><small>تقديم: ${st.who}</small></button>`}).join('');
 
 /* ---------- state ---------- */
-const MQ=+(new URLSearchParams(location.search).get('m')||0);if(MQ>=1&&MQ<=5)window.OFF={pre:MQ,start:['','cover','s2-0','s3-0','s4-0','s5-0'][MQ],key:'noor-mission-v2-m'+MQ};const KEY=(window.OFF&&OFF.key)||'noor-mission-v2';let S={p:[0,0,0,0,0,0],free:false};if(window.OFF)for(let i=1;i<OFF.pre;i++)S.p[i]=1;
+const KEY='noor-mission-v2';let S={p:[0,0,0,0,0,0],free:false};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.p))S=v}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const isOpen=n=>S.free||n===1||S.p[n-1];
@@ -1849,7 +1849,7 @@ if(P){document.documentElement.classList.add('print');const n=+P.replace(/\D/g,'
  for(const h of $$('#lbStage .hs')){h.classList.add('ok');h.textContent=$(`#chipsL button[data-k="${h.dataset.k}"]`).textContent}$$('#chipsL button').forEach(c=>c.classList.add('used'));
  quiz4.solve();
  $$('#tests .tst').forEach(t=>t.classList.add('on'));$$('#bq li').forEach(l=>l.classList.add('shown'));sort5.solve();$('#tvq').classList.add('shown')}
-else{slides=$$('.slide');applyLit();fit();addEventListener('resize',fit);const h=location.hash.slice(1);const i=idx(h);show(i>=0?i:(window.OFF?Math.max(0,idx(OFF.start)):0))}
+else{slides=$$('.slide');applyLit();fit();addEventListener('resize',fit);const h=location.hash.slice(1);const i=idx(h);show(i>=0?i:0)}
 }
 </script>
 </body>
